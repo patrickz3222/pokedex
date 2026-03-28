@@ -16,6 +16,7 @@
             background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             padding: 20px;
@@ -39,7 +40,11 @@
             display: flex;
             gap: 10px;
             justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
             margin-bottom: 20px;
+            width: 100%;
+            max-width: 600px;
         }
 
         .nav-link {
@@ -97,6 +102,8 @@
             transform: translateY(10px);
             transition: opacity 0.35s ease, transform 0.35s ease;
             pointer-events: none;
+            width: 100%;
+            max-width: 600px;
         }
 
         .view-section.active {
@@ -1446,6 +1453,7 @@
             authUsername.value = '';
             authPassword.value = '';
             authView.style.display = 'block';
+            requestAnimationFrame(() => authView.classList.add('active'));
             container.style.display = 'none';
             document.querySelector('.navbar').style.display = 'none';
             userPanel.style.display = 'none';
@@ -1458,6 +1466,7 @@
                 userPanel.style.display = 'flex';
                 document.querySelector('.navbar').style.display = 'flex';
                 container.style.display = 'block';
+                authView.classList.remove('active');
                 authView.style.display = 'none';
             } else {
                 showAuthView();
